@@ -111,3 +111,44 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 *This repository is part of the Data Engineering Zoomcamp by DataTalks.Club*
+
+## Module 1 Homework: Docker & SQL (Solutions)
+
+### How to reproduce (no answers)
+
+#### Q1 (pip version in `python:3.13`)
+
+Run the container and check `pip --version`:
+
+```bash
+docker run -it --rm --entrypoint bash python:3.13
+pip --version
+```
+
+#### Q2 (docker-compose networking)
+
+In `docker-compose`, pgAdmin should connect to Postgres using:
+
+- the **service name** (the key under `services:`) as the hostname
+- the **container port** (the right-hand side of the `ports:` mapping) as the port
+
+### Repro: download data
+
+Homework command uses `wget`, but `curl` also works:
+
+```bash
+mkdir -p data
+curl -L -o data/green_tripdata_2025-11.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-11.parquet
+curl -L -o data/taxi_zone_lookup.csv https://github.com/DataTalksClub/nyc-tlc-data/releases/download/misc/taxi_zone_lookup.csv
+```
+
+### Repro: run SQL with DuckDB
+
+Install DuckDB and compute Q3–Q6:
+
+```bash
+python -m pip install duckdb
+python module1_homework/solve_hw1.py --trips data/green_tripdata_2025-11.parquet --zones data/taxi_zone_lookup.csv
+```
+
+The SQL used is in `module1_homework/queries.sql`.
